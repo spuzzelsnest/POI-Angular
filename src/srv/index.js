@@ -32,7 +32,7 @@ app.use(
           "'self'",
           'data:',
           'https://server.arcgisonline.com',
-          'https://*.basemaps.cartocdn.com',
+          'https://tile.openstreetmap.org',
         ],
         'media-src': ["'self'"],
         'connect-src': ["'self'"],

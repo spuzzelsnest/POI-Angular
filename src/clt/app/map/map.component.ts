@@ -27,16 +27,34 @@ export class MapComponent implements AfterViewInit, OnDestroy {
   }
 
   private initMap(): void {
-    this.map = L.map('map').setView([50.1, 6], 6);
-    L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-      {
-        attribution: 'Tiles &copy; Esri',
-      },
-    ).addTo(this.map);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}.png', {
+    this.map = L.map('map', { maxZoom: 18 }).setView([50.1, 6], 6);
+
+    // Esri satellite imagery with Esri place names: free, no API key.
+    const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services';
+    const satellite = L.tileLayer(`${esri}/World_Imagery/MapServer/tile/{z}/{y}/{x}`, {
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    }).addTo(this.map);
+        'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community',
+    });
+    const labels = L.tileLayer(
+      `${esri}/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}`,
+      {
+        attribution: 'Labels &copy; Esri',
+      },
+    );
+    const satelliteWithLabels = L.layerGroup([satellite, labels]);
+
+    // Sharper when zoomed in close.
+    const streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    });
+
+    satelliteWithLabels.addTo(this.map);
+    L.control
+      .layers({ Satellite: satelliteWithLabels, 'Street map': streets }, undefined, {
+        position: 'bottomright',
+      })
+      .addTo(this.map);
   }
 }
