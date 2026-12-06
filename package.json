@@ -10,6 +10,7 @@
   },
   "scripts": {
     "ng": "ng",
+    "setup": "node scripts/setup.mjs",
     "start": "node src/srv/index.js",
     "server:dev": "node --watch src/srv/index.js",
     "serve": "ng serve",
@@ -17,7 +18,9 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "db:migrate": "sequelize-cli db:migrate",
-    "db:seed": "sequelize-cli db:seed:all"
+    "db:seed": "sequelize-cli db:seed:all",
+    "db:up": "docker compose up --detach --wait db",
+    "db:down": "docker compose down"
   },
   "dependencies": {
     "@angular/cdk": "^22.3.0",

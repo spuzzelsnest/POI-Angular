@@ -8,16 +8,31 @@ A remake in Angular of a project once started in 2007. This is a POI app based o
 ## Prerequisites
 
 - Node.js 22.12 or newer (24 LTS recommended)
-- PostgreSQL
+- Docker (Docker Desktop or OrbStack), for the local database
 
-## Install
+## Setup
 
 ```bash
 npm install
-cp .env-sample .env   # then fill in your database URLs; never commit .env
-npm run db:migrate
-npm run db:seed
+npm run setup
 ```
+
+`npm run setup` does everything needed for a working database:
+
+1. Creates `.env` from `.env-sample` with a random database password (an existing `.env` is kept; only missing keys are added).
+2. Starts PostgreSQL 18 in Docker (`compose.yaml`), reachable only from this machine on port 5433.
+3. Runs the migrations and seeders.
+
+It is safe to run again. Other database commands:
+
+```bash
+npm run db:up        # start the database
+npm run db:down      # stop it (the data is kept in a Docker volume)
+npm run db:migrate   # run new migrations
+npm run db:seed      # run new seeders
+```
+
+To use a PostgreSQL you already have instead of Docker, set `DBURL_dev` in `.env` to its URL and run `npm run setup`.
 
 ## Run in development
 

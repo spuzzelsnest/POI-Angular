@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import '../env.js';
 
 import { createRequire } from 'node:module';
 import { Sequelize, DataTypes } from 'sequelize';

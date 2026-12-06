@@ -1,10 +1,13 @@
-  {
+{
   "development": {
-      "use_env_variable": "DBURL_dev",
-      "dialect": "postgres"
+    "use_env_variable": "DBURL_dev",
+    "dialect": "postgres",
+    "seederStorage": "sequelize"
   },
   "production": {
-      "use_env_variable": "DBURL",
-      "dialect": "postgres"
+    "use_env_variable": "DBURL",
+    "dialect": "postgres",
+    "logging": false,
+    "seederStorage": "sequelize"
   }
 }
