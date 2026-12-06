@@ -15,7 +15,9 @@ module.exports = {
         date: '1945-01-01',
         source:'US Signal Corps',
         remarks: '',
-        published: true
+        published: true,
+        createdAt: new Date(),
+        updatedAt: new Date()
       }], {});
 
   },

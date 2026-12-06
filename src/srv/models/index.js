@@ -1,38 +1,34 @@
-'use strict';
-require('dotenv').config();
+import 'dotenv/config';
 
-const fs = require('fs');
-const path = require('path');
-const Sequelize = require('sequelize');
-const basename = path.basename(__filename);
+import { createRequire } from 'node:module';
+import { Sequelize, DataTypes } from 'sequelize';
+
+import defineFootages from './footages.js';
+import defineMediaTypes from './mediaTypes.js';
+
+const require = createRequire(import.meta.url);
 const env = process.env.NODE_ENV || 'development';
-const config = require(__dirname + '/db/config/database.json')[env];
-const db = {};
+const config = require('./db/config/database.json')[env];
 
-let sequelize;
-if (config.use_env_variable) {
-  sequelize = new Sequelize(process.env[config.use_env_variable], config);
-} else {
-  sequelize = new Sequelize(config.database, config.username, config.password, config);
+if (!config) {
+  throw new Error(`No database configuration for NODE_ENV="${env}"`);
 }
 
-fs
-  .readdirSync(__dirname)
-  .filter(file => {
-    return (file.indexOf('.') !== 0) && (file !== basename) && (file.slice(-3) === '.js');
-  })
-  .forEach(file => {
-    const model = sequelize['import'](path.join(__dirname, file));
-    db[model.name] = model;
-  });
+const sequelize = config.use_env_variable
+  ? new Sequelize(process.env[config.use_env_variable], config)
+  : new Sequelize(config.database, config.username, config.password, config);
 
-Object.keys(db).forEach(modelName => {
-  if (db[modelName].associate) {
-    db[modelName].associate(db);
-  }
-});
+const db = {};
+for (const define of [defineFootages, defineMediaTypes]) {
+  const model = define(sequelize, DataTypes);
+  db[model.name] = model;
+}
+
+for (const model of Object.values(db)) {
+  model.associate?.(db);
+}
 
 db.sequelize = sequelize;
 db.Sequelize = Sequelize;
 
-module.exports = db;
+export default db;

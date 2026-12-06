@@ -1,42 +1,37 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { HttpClient, HttpEventType } from '@angular/common/http';
 
 @Component({
   selector: 'app-admin',
   templateUrl: './admin.component.html',
-  styleUrls: ['./admin.component.css']
+  styleUrl: './admin.component.css',
 })
-export class AdminComponent implements OnInit {
-    
-    selectedFile: File = null;
-    
-    constructor(private http: HttpClient) {}
-    
-    
-    onFileSelected(event){
-        console.log(event);
-        this.selectedFile = <File>event.target.files[0];
-    }
-    
-    onUpload(){
-        const fd = new FormData();
-        fd.append('image', this.selectedFile, this.selectedFile.name);
-        this.http.post('assets/images', fd, {
-            reportProgress: true,
-            observe:'events'
-            
-        })
-            .subscribe(event => {
-                if (event.type == HttpEventType.UploadProgress){
-                    console.log('upload in progress: ' + event.loaded / event.total);
-                }
-            
-            console.log(event);
-        });
-    }
+export class AdminComponent {
+  private readonly http = inject(HttpClient);
 
+  selectedFile: File | null = null;
 
-  ngOnInit(): void {
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.selectedFile = input.files?.[0] ?? null;
   }
 
+  onUpload(): void {
+    if (!this.selectedFile) {
+      return;
+    }
+    // NOTE: there is no upload endpoint on the backend yet.
+    const fd = new FormData();
+    fd.append('image', this.selectedFile, this.selectedFile.name);
+    this.http
+      .post('assets/images', fd, {
+        reportProgress: true,
+        observe: 'events',
+      })
+      .subscribe((event) => {
+        if (event.type === HttpEventType.UploadProgress && event.total) {
+          console.log('upload in progress: ' + event.loaded / event.total);
+        }
+      });
+  }
 }

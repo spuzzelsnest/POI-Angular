@@ -1,18 +1,23 @@
-module.exports = (sequelize, DataTypes) => {
-  const mediaTypes = sequelize.define('tblMediaTypes', {
-    id:{ type: DataTypes.INTEGER,
+export default (sequelize, DataTypes) => {
+  const mediaTypes = sequelize.define(
+    'tblMediaTypes',
+    {
+      id: {
+        type: DataTypes.INTEGER,
         primaryKey: true,
-        autoIncrement: true 
+        autoIncrement: true,
+      },
+      type: DataTypes.STRING,
     },
-    type: DataTypes.STRING
-  }, {timestamps: false,});
-    
-  mediaTypes.associate = function(models) {
+    { timestamps: false },
+  );
 
-    mediaTypes.belongsTo (models.tblFootages,{
-        foreignKey: 'typeId',
-        source: 'id',
-    })
+  mediaTypes.associate = (models) => {
+    mediaTypes.hasMany(models.tblFootages, {
+      foreignKey: 'typeId',
+      sourceKey: 'id',
+    });
   };
+
   return mediaTypes;
 };

@@ -2,7 +2,6 @@
 
 # compiled output
 /dist
-/e2e
 /tmp
 /out-tsc
 # Only exists if Bazel was run
@@ -10,13 +9,16 @@
 
 # dependencies
 /node_modules
-package-lock.json
 
 #Build dir
 .build/
 #env
-/src/clt/environments/environment.prod.ts
 .env
+.env.*
+!.env-sample
+
+# Angular build cache
+/.angular/cache
 
 # profiling files
 chrome-profiler-events*.json
@@ -41,6 +43,7 @@ speed-measure-plugin*.json
 
 # misc
 /.sass-cache
+__screenshots__/
 /connect.lock
 /coverage
 /libpeerconnection.log

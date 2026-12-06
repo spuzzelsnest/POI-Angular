@@ -1,20 +1,7 @@
 {
-  "name": "ww2web",
-  "version": "1.0.0",
+  "name": "ww2web-server",
+  "version": "2.0.0",
   "private": true,
-  "dependencies": {
-    "@angular/material": "^9.2.4",
-    "@babel/cli": "^7.10.5",
-    "@babel/core": "^7.10.5",
-    "@babel/node": "^7.10.5",
-    "@babel/preset-env": "^7.10.4",
-    "body-parser": "^1.19.0",
-    "cors": "^2.8.5",
-    "dotenv": "^8.2.0",
-    "express": "^4.17.1",
-    "nodemon": "^2.0.4",
-    "pg": "^8.2.1",
-    "pg-hstore": "^2.3.3",
-    "sequelize": "^5.21.12"
-  }
+  "type": "module",
+  "description": "Express API for ww2web; dependencies are installed from the root package.json"
 }

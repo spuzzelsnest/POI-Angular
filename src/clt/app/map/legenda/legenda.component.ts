@@ -1,52 +1,24 @@
-import { Component, OnInit, OnDestroy, NgModule } from '@angular/core';
-import { MatCheckboxModule} from '@angular/material/checkbox';
-import { Subscription, Subject } from 'rxjs';
-import { takeUntil, take } from 'rxjs/operators';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox';
 
-import { MarkerService } from './../../_services/marker.service';
+import { MarkerService } from '../../_services/marker.service';
+import { categoryModel } from '../../_services/models/categoryModel';
 
 @Component({
   selector: 'app-legenda',
+  imports: [MatCheckboxModule],
   templateUrl: './legenda.component.html',
-  styleUrls: ['./legenda.component.css']
+  styleUrl: './legenda.component.css',
 })
+export class LegendaComponent {
+  private readonly markerService = inject(MarkerService);
 
-export class LegendaComponent implements OnInit, OnDestroy {
+  readonly footage = toSignal(this.markerService.getFootage(), { initialValue: [] });
+  readonly mediaTypes = toSignal(this.markerService.getCats(), { initialValue: [] });
 
-  private sub = new Subject();
-
-  mediaTypes:any = [];
-  footage:any = [];
-  id:number;
-
-  constructor(
-    public markerService: MarkerService,
-    ) { }
-
-    ngOnInit(): void {
-      
-      this.markerService.getFootage().subscribe((footage: {}) =>{this.footage = footage;});
-      this.markerService.getCats().subscribe((mediaTypes: {}) => {this.mediaTypes = mediaTypes;});
-
-    }
-
-    onChange(event, mediaType){
-        console.log(event);
-        if(event.checked == true){
-          this.id = mediaType.id;
-          console.log("hi True: "+this.id);
-          
-          this.markerService.getFootage()
-                .pipe(takeUntil(this.sub))
-                .subscribe((extractFoot: any) =>{
-                        this.footage = extractFoot;
-          });
-          console.log("IF: "+this.footage);
-        }
-      }
-
-    ngOnDestroy(){
-        this.sub.next();
-        this.sub.complete();
-    }
+  onChange(event: MatCheckboxChange, mediaType: categoryModel): void {
+    // TODO: filter the markers on the map by media type.
+    mediaType.checked = event.checked;
+  }
 }

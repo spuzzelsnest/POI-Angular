@@ -1,4 +1,11 @@
 /* You can add global styles to this file, and also import other style files */
-@import "~leaflet/dist/leaflet.css";
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* Footage popups (built in PopUpService). */
+.leaflet-popup-tip, .leaflet-popup-tip-container { display: none !important; }
+.leaflet-popup { display: block !important; }
+.leaflet-popup, .leaflet-zoom-animated, .leaflet-popup-content { width: 600px; height: 500px; }
+.leaflet-popup-content { width: auto !important; padding: 5px; border: 1px solid grey; }
+.feature-info { overflow: auto; }
+.feature-info .title, .feature-info .media { text-align: center; }

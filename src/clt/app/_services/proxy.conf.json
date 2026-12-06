@@ -1,6 +1,0 @@
-{
-    "/api": {
-        "target": "http://piras:1944",
-        "secure": false
-    }
-}

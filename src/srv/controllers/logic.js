@@ -1,32 +1,29 @@
-import path from 'path';
+import models from '../models/index.js';
 
-import models from '../models';
+// Express 5 passes rejected promises from async handlers to the error handler.
+class LogicController {
+  async getCats(req, res) {
+    const cats = await models.tblMediaTypes.findAll({
+      attributes: ['id', 'type'],
+    });
+    res.status(200).json({ cats });
+  }
 
-class LogicController{
-    
-    getCats(req,res,next){
-        let cats;
-        
-        models.tblMediaTypes.findAll({
-            attributes: { exclude: ['createdAt','updatedAt','typeId'] }
-        })
-        .then(cats => res.status(200).send({cats}));
-    }
-    
-    getFootage(req,res,next){
-        models.tblFootages.findAll({
-            include:[{
-                    model: models.tblMediaTypes,
-                    attributes:['id','type'],
-                    required: true,
-                }],
-            where: {
-                published: true,
-            }
-        }).then(data => res.status(200).send({
-                data,
-            }));
-        }
+  async getFootage(req, res) {
+    const data = await models.tblFootages.findAll({
+      include: [
+        {
+          model: models.tblMediaTypes,
+          attributes: ['id', 'type'],
+          required: true,
+        },
+      ],
+      where: {
+        published: true,
+      },
+    });
+    res.status(200).json({ data });
+  }
 }
 
 const logicController = new LogicController();

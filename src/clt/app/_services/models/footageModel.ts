@@ -1,4 +1,4 @@
-export class footageModel {
+export interface footageModel {
   id: number;
   typeId: number;
   name: string;
@@ -8,10 +8,10 @@ export class footageModel {
   lng: number;
   place: string;
   country: string;
-  date: Date;
+  date: string;
   source: string;
   remarks: string;
-  published: Boolean;
-  createdAt: Date;
-  updatedAt: Date;
+  published: boolean;
+  createdAt: string;
+  updatedAt: string;
 }
