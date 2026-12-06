@@ -4,7 +4,6 @@
     @for (mediaType of mediaTypes(); track mediaType.id) {
       <li>
         <mat-checkbox [checked]="mediaType.checked" (change)="onChange($event, mediaType)">
-          {{ footage().length }} {{ mediaType.id }}
           <img [src]="'assets/icons/marker' + mediaType.id + '.png'" alt="" />
           {{ mediaType.type }}
         </mat-checkbox>
