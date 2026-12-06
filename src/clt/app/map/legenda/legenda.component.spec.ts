@@ -20,12 +20,12 @@ describe('LegendaComponent', () => {
 
   it('shows the media types and the footage count', async () => {
     http.expectOne('/api/m').flush({ data: [{ id: 1 }, { id: 2 }] });
-    http.expectOne('/api/c').flush({ cats: [{ id: 1, type: 'Alied Photos' }] });
+    http.expectOne('/api/c').flush({ cats: [{ id: 1, type: 'Allied Photos' }] });
     await fixture.whenStable();
 
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('Total Footage: 2');
     expect(el.querySelectorAll('mat-checkbox').length).toBe(1);
-    expect(el.textContent).toContain('Alied Photos');
+    expect(el.textContent).toContain('Allied Photos');
   });
 });

@@ -5,11 +5,11 @@ module.exports = {
     
       return queryInterface.bulkInsert('tblMediaTypes', [
     {
-        type: 'Alied Photos'
+        type: 'Allied Photos'
       },{
         type: 'Axis Photos'  
       },{
-        type: 'Alied Film'  
+        type: 'Allied Film'  
       },{
         type: 'Axis Film'  
       }],{});

@@ -25,8 +25,8 @@ describe('MarkerService', () => {
   it('unwraps the categories from the API response', () => {
     let cats: unknown;
     service.getCats().subscribe((c) => (cats = c));
-    http.expectOne('/api/c').flush({ cats: [{ id: 1, type: 'Alied Photos' }] });
-    expect(cats).toEqual([{ id: 1, type: 'Alied Photos' }]);
+    http.expectOne('/api/c').flush({ cats: [{ id: 1, type: 'Allied Photos' }] });
+    expect(cats).toEqual([{ id: 1, type: 'Allied Photos' }]);
   });
 
   it('returns an empty list when the API fails', () => {

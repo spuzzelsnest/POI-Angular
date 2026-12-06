@@ -5,6 +5,7 @@ class LogicController {
   async getCats(req, res) {
     const cats = await models.tblMediaTypes.findAll({
       attributes: ['id', 'type'],
+      order: [['id', 'ASC']],
     });
     res.status(200).json({ cats });
   }
